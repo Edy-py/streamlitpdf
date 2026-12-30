@@ -30,7 +30,7 @@ def renderizar():
         
         st.divider()
         
-        csv = df.to_csv(index=False).encode('utf-8')
+        csv = df.drop(columns='id', errors='ignore').to_csv(index=False).encode('utf-8')
         st.download_button(
             label="📥 Exportar Histórico (CSV)",
             data=csv,
@@ -50,7 +50,7 @@ def renderizar():
             df_exibicao = df[['data', 'cliente', 'servicos', 'total']].sort_values('data', ascending=False).head(10)
             df_exibicao['data'] = df_exibicao['data'].dt.strftime('%d/%m/%Y')
             df_exibicao['servicos'] = df_exibicao['servicos'].apply(lambda x: ", ".join(x))
-            st.dataframe(df_exibicao, use_container_width=True, hide_index=True)
+            st.dataframe(df_exibicao, width="stretch", hide_index=True)
             
     else:
         st.info("Nenhum dado registrado ainda. Gere recibos para popular o Dashboard.")
